@@ -14,11 +14,9 @@ Contains the main function for the pds_doi_cmd.py script.
 """
 import importlib
 import os
+import sys
 
-from pds_doi_service.core.actions.action import DOICoreAction
-from pds_doi_service.core.util.general_util import get_logger
-
-logger = get_logger(__name__)
+from pds_doi_service import __version__
 
 
 def main():
@@ -43,12 +41,20 @@ def main():
     None
         Output is printed to stdout if the action returns any content.
     """
+    # Importing the actions reads service configuration and can download NLTK data.
+    if sys.argv[1:] == ["--version"]:
+        print(__version__)
+        return
+
+    from pds_doi_service.core.actions.action import DOICoreAction
+    from pds_doi_service.core.util.general_util import get_logger
+
     parser = DOICoreAction.create_cmd_parser()
     arguments = parser.parse_args()
     action_type = arguments.subcommand
 
     # Moved many argument parsing to each action class.
-    logger.info(f"run_dir {os.getcwd()}")
+    get_logger(__name__).info(f"run_dir {os.getcwd()}")
 
     module = importlib.import_module(f"pds_doi_service.core.actions.{action_type}")
     action_class = getattr(module, f"DOICoreAction{action_type.capitalize()}")
