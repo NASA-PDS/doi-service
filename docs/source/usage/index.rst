@@ -68,10 +68,14 @@ command prompt::
 
     $ pds-doi-cmd --help
 
+To print the installed version of the PDS DOI Service without running a DOI
+operation, use::
+
+    $ pds-doi-cmd --version
+
 The application provides a number of subcommands for specific requests, which
-loosely map to the workflow actions defined above. A subcommand must be specified
-as the first argument to ``pds-doi-cmd``, after which, additional arguments may
-be provided to configure the behavior of said subcommand. All subcommands provide
+loosely map to the workflow actions defined above. To perform a DOI operation,
+specify the subcommand first, followed by its arguments. All subcommands provide
 a ``--help`` flag to obtain a description of the available arguments::
 
     $ pds-doi-cmd reserve --help
