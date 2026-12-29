@@ -13,6 +13,7 @@ Contains the parent class definition for actions of the Core PDS DOI Service.
 """
 import argparse
 
+from pds_doi_service import __version__
 from pds_doi_service.core.db.transaction_builder import TransactionBuilder
 from pds_doi_service.core.util.config_parser import DOIConfigUtil
 from pds_doi_service.core.util.general_util import get_logger
@@ -59,6 +60,7 @@ class DOICoreAction:
             "    pds-doi-cmd reserve --help\n",
             formatter_class=argparse.RawTextHelpFormatter,
         )
+        parser.add_argument("--version", action="version", version=__version__)
 
         subparsers = parser.add_subparsers(dest="subcommand")
 
